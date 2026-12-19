@@ -1,36 +1,5 @@
 let shop = document.getElementById("shop");
 
-let shopItemData = [
-  {
-    id: "aaa",
-    name: "Casual Shirt",
-    price: 100,
-    desc: "lorem ipsum dollor sit concectator adipte",
-    img: "./images/img-1.jpg",
-  },
-  {
-    id: "bbb",
-    name: "Office Shirt",
-    price: 200,
-    desc: "lorem ipsum dollor sit concectator adipte",
-    img: "./images/img-2.jpg",
-  },
-  {
-    id: "ccc",
-    name: "T Shirt",
-    price: 50,
-    desc: "lorem ipsum dollor sit concectator adipte",
-    img: "./images/img-3.jpg",
-  },
-  {
-    id: "ddd",
-    name: "Mens Suit",
-    price: 300,
-    desc: "lorem ipsum dollor sit concectator adipte",
-    img: "./images/img-4.jpg",
-  },
-];
-
 let basket = JSON.parse(localStorage.getItem("data")) || []; 
 
 let generateShop = () => {
@@ -75,19 +44,22 @@ let increment = (id) => {
     search.item += 1;
   }
 
-  localStorage.setItem("data", JSON.stringify(basket));
   update(selectedItem.id);
+  localStorage.setItem("data", JSON.stringify(basket));
 };
 
 let decrement = (id) => {
   let selectedItem = id;
   let search = basket.find((x) => x.id === selectedItem.id);
-  if (search.item === 0) return;
+  if (search === undefined) return;
+  else if (search.item === 0) return;
   else {
     search.item -= 1;
   }
-  localStorage.setItem("data", JSON.stringify(basket));
   update(selectedItem.id);
+  basket = basket.filter((x) => x.item !==0);
+  
+  localStorage.setItem("data", JSON.stringify(basket));
 };
 
 let update = (id) => {
