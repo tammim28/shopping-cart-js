@@ -1,6 +1,6 @@
 let shop = document.getElementById("shop");
 
-let basket = JSON.parse(localStorage.getItem("data")) || []; 
+let basket = JSON.parse(localStorage.getItem("data")) || [];
 
 let generateShop = () => {
   return (shop.innerHTML = shopItemData
@@ -57,8 +57,8 @@ let decrement = (id) => {
     search.item -= 1;
   }
   update(selectedItem.id);
-  basket = basket.filter((x) => x.item !==0);
-  
+  basket = basket.filter((x) => x.item !== 0);
+
   localStorage.setItem("data", JSON.stringify(basket));
 };
 
