@@ -21,6 +21,7 @@ a{
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
   background-color: #702632;
   color: #fffffa;
   padding: 25px 60px;
@@ -102,7 +103,7 @@ a{
   margin-bottom: 20px;
 }
 
-.HomeBtn{
+.HomeBtn, .checkout, .removeAll{
   background-color: #702632;
   color: #fffffa;
   border: none;
@@ -110,6 +111,14 @@ a{
   padding: 6px;
   cursor: pointer;
   margin-top: 10px;
+}
+
+.checkout{
+  background-color: green;
+}
+
+.removeAll{
+  background-color: red;
 }
 
 .fa-x{
